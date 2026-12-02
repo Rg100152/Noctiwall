@@ -12,8 +12,8 @@ GET  /api/wallpapers/<id>   -> single wallpaper
 GET  /api/random            -> random wallpaper
 GET  /api/categories        -> category counts
 GET  /api/stats             -> overall stats
-GET  /thumbs/<file>         -> thumbnail images
-GET  /wallpapers/<file>     -> full HD images
+GET  /thumbs/<path>         -> thumbnail images (sharded subfolders)
+GET  /wallpapers/<path>     -> full HD images (sharded subfolders)
 """
 import json
 import os

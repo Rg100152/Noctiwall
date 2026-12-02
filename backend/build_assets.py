@@ -20,6 +20,16 @@ BASE = Path(__file__).resolve().parent.parent  # project root (noctiwall/)
 SOURCE_ABS = (BASE.parent / "all_images").resolve()
 
 
+def shard_for(idx):
+    """Split media into <1000-file folders so GitHub's web UI never truncates."""
+    idx = int(idx)
+    if idx <= 500:
+        return "1-500"
+    if idx <= 1000:
+        return "501-1000"
+    return "1001-1485"
+
+
 def process_one(args):
     """Process a single image -> (metadata, error)."""
     idx, img_path = args
@@ -29,23 +39,26 @@ def process_one(args):
                 im = im.convert("RGB")
 
             orig_width, orig_height = im.size
+            shard = shard_for(idx)
 
-            # 1. Optimized HD JPEG
-            wall_path = BASE / WALLPAPER_DIR / f"{idx}.jpg"
+            # 1. Optimized HD JPEG (sharded subfolder)
+            (BASE / WALLPAPER_DIR / shard).mkdir(parents=True, exist_ok=True)
+            wall_path = BASE / WALLPAPER_DIR / shard / f"{idx}.jpg"
             im.save(wall_path, "JPEG", quality=JPEG_QUALITY, optimize=True)
 
-            # 2. WebP thumbnail
+            # 2. WebP thumbnail (sharded subfolder)
+            (BASE / THUMB_DIR / shard).mkdir(parents=True, exist_ok=True)
             thumb_height = int(orig_height * (THUMB_WIDTH / orig_width))
             thumb = im.resize((THUMB_WIDTH, thumb_height), Image.LANCZOS)
-            thumb_path = BASE / THUMB_DIR / f"{idx}.webp"
+            thumb_path = BASE / THUMB_DIR / shard / f"{idx}.webp"
             thumb.save(thumb_path, "WEBP", quality=WEBP_QUALITY, method=4)
 
         meta = {
             "id": str(idx),
             "title": f"Wallpaper {idx}",
             "category": "All",
-            "thumb_path": f"{THUMB_DIR}/{idx}.webp",
-            "full_path": f"{WALLPAPER_DIR}/{idx}.jpg",
+            "thumb_path": f"{THUMB_DIR}/{shard}/{idx}.webp",
+            "full_path": f"{WALLPAPER_DIR}/{shard}/{idx}.jpg",
             "width": orig_width,
             "height": orig_height,
         }
@@ -118,8 +131,8 @@ def main():
 
     print("\n" + "=" * 50)
     print("🎉 BUILD COMPLETE!")
-    print(f"📁 Thumbnails: {len(list(thumb_dir.iterdir()))} files")
-    print(f"📁 HD Images:  {len(list(wall_dir.iterdir()))} files")
+    print(f"📁 Thumbnails: {len(list(thumb_dir.rglob('*.webp')))} files")
+    print(f"📁 HD Images:  {len(list(wall_dir.rglob('*.jpg')))} files")
     print(f"📄 Metadata:   {JSON_OUTPUT} ({len(metadata)} entries)")
     print(f"📄 Static JS:  frontend/wallpapers-data.js ({len(compact)} entries)")
     print("=" * 50)

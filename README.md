@@ -165,8 +165,14 @@ noctiwall/
 │   ├── wallpapers-data.js     # Embedded metadata (works without a server)
 │   ├── wallpapers.json        # JSON copy for static fetch
 │   ├── assets/logo.svg        # Noctiwall logo + favicon
-│   ├── thumbs/                # 1,484 WebP thumbnails
-│   └── wallpapers/            # 1,484 optimized HD images
+│   ├── thumbs/                # 1,484 WebP thumbnails (sharded for GitHub UI)
+│   │   ├── 1-500/
+│   │   ├── 501-1000/
+│   │   └── 1001-1485/
+│   └── wallpapers/            # 1,484 optimized HD images (sharded)
+│       ├── 1-500/
+│       ├── 501-1000/
+│       └── 1001-1485/
 │
 ├── backend/                   # 🐍 BACKEND — Flask
 │   ├── app.py                 # REST API + serves the frontend/images
