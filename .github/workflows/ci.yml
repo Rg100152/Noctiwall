@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Import check
+        run: cd backend && python -c "import app; print('app import OK')"
+
+      - name: API smoke test
+        run: |
+          cd backend && python - <<'PY'
+          import app
+          c = app.app.test_client()
+          r = c.get("/api/health")
+          assert r.status_code == 200, r.data
+          print("health:", r.get_json())
+          r = c.get("/api/wallpapers?page=0&limit=5")
+          assert r.status_code == 200, r.data
+          d = r.get_json()
+          print("total:", d["total"], "| items:", len(d["wallpapers"]))
+          PY
