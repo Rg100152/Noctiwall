@@ -3,25 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noctiwall | HD Mobile Wallpapers — Free &amp; Open Source</title>
-  <meta name="description" content="Noctiwall — a free, open-source HD mobile wallpaper gallery. Browse, search, preview and download 1,484+ wallpapers. Built by RAJ GAUTAM." />
+  <title>Noctiwall — 1,484+ HD Mobile Wallpapers | Free Download</title>
+  <meta name="description" content="Download 1,484+ free HD mobile wallpapers. A fast, open-source phone wallpaper gallery — search, preview and download in one tap. No sign-up, no ads." />
   <meta name="author" content="RAJ GAUTAM" />
   <meta name="theme-color" content="#0a0e17" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://rg100152.github.io/Noctiwall/" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml" />
 
   <!-- Open Graph / social preview -->
-  <meta property="og:title" content="Noctiwall — HD Mobile Wallpapers" />
-  <meta property="og:description" content="Free & open-source HD mobile wallpaper gallery. Built by RAJ GAUTAM." />
+  <meta property="og:site_name" content="Noctiwall" />
+  <meta property="og:title" content="Noctiwall — 1,484+ HD Mobile Wallpapers" />
+  <meta property="og:description" content="Free & open-source HD mobile wallpaper gallery. Search, preview and download 1,484+ wallpapers in one tap." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/logo.svg" />
+  <meta property="og:url" content="https://rg100152.github.io/Noctiwall/" />
+  <meta property="og:image" content="https://rg100152.github.io/Noctiwall/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Noctiwall — HD mobile wallpapers gallery" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Noctiwall — 1,484+ HD Mobile Wallpapers" />
+  <meta name="twitter:description" content="Free & open-source HD mobile wallpaper gallery. Search, preview and download in one tap." />
+  <meta name="twitter:image" content="https://rg100152.github.io/Noctiwall/assets/og-cover.png" />
 
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="apple-touch-icon" href="assets/og-cover.png" />
 
   <!-- Fonts (graceful fallback offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://avatars.githubusercontent.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=8" />
+
+  <!-- Structured data: website, author, gallery, FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://rg100152.github.io/Noctiwall/#website",
+        "url": "https://rg100152.github.io/Noctiwall/",
+        "name": "Noctiwall",
+        "alternateName": "Noctiwall Wallpapers",
+        "description": "Free, open-source gallery of 1,484+ HD mobile wallpapers.",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://rg100152.github.io/Noctiwall/#person" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://rg100152.github.io/Noctiwall/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://rg100152.github.io/Noctiwall/#person",
+        "name": "RAJ GAUTAM",
+        "url": "https://github.com/Rg100152",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://avatars.githubusercontent.com/u/210677898?v=4"
+        },
+        "description": "Student, pentesting enthusiast and Linux explorer.",
+        "sameAs": ["https://github.com/Rg100152"]
+      },
+      {
+        "@type": "ImageGallery",
+        "@id": "https://rg100152.github.io/Noctiwall/#gallery",
+        "url": "https://rg100152.github.io/Noctiwall/",
+        "name": "Noctiwall — HD Mobile Wallpapers",
+        "description": "Browse and download 1,484+ free HD mobile wallpapers.",
+        "isPartOf": { "@id": "https://rg100152.github.io/Noctiwall/#website" },
+        "author": { "@id": "https://rg100152.github.io/Noctiwall/#person" },
+        "license": "https://github.com/Rg100152/Noctiwall/blob/main/LICENSE",
+        "numberOfItems": 1484,
+        "inLanguage": "en"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rg100152.github.io/Noctiwall/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Noctiwall free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Noctiwall is 100% free and open source under the MIT license. There is no sign-up, no ads and no tracking."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many wallpapers does Noctiwall have?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Noctiwall currently offers 1,484+ HD mobile wallpapers, with new wallpapers added over time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download wallpapers for my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open any wallpaper and tap Download HD, or use the download button on the card, to save the full-resolution image to your phone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Noctiwall work offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The frontend is self-contained: open frontend/index.html directly in a browser and the gallery works without any server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -95,6 +201,47 @@
     <button id="load-more" class="btn-load">Load More (+30)</button>
   </div>
 
+  <!-- About + FAQ (matches FAQPage structured data) -->
+  <section class="seo-section container" id="about" aria-labelledby="about-title">
+    <div class="seo-about">
+      <h2 id="about-title">About Noctiwall</h2>
+      <p>
+        <strong>Noctiwall</strong> is a free, open-source gallery of
+        <strong>1,484+ HD mobile wallpapers</strong>. Every wallpaper is hand-curated,
+        optimised for phone screens, and available in full resolution — no sign-up,
+        no ads and no tracking. Browse by category, search by name, preview any
+        image, and download it in one tap.
+      </p>
+      <p>
+        The frontend is built with plain <strong>HTML, CSS and JavaScript</strong> and
+        works completely offline, while an optional <strong>Python Flask API</strong>
+        powers server-side pagination and search. The whole project is released under
+        the MIT license and maintained by
+        <a href="https://github.com/Rg100152" target="_blank" rel="noopener">RAJ GAUTAM</a>.
+      </p>
+    </div>
+
+    <div class="seo-faq">
+      <h2 id="faq-title">Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Is Noctiwall free to use?</h3>
+        <p>Yes. Noctiwall is 100% free and open source under the MIT license. There is no sign-up, no ads and no tracking.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How many wallpapers does Noctiwall have?</h3>
+        <p>Noctiwall currently offers 1,484+ HD mobile wallpapers, with new wallpapers added over time.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I download wallpapers for my phone?</h3>
+        <p>Yes. Open any wallpaper and tap <em>Download HD</em>, or use the download button on the card, to save the full-resolution image to your phone.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does Noctiwall work offline?</h3>
+        <p>Yes. The frontend is self-contained: open <code>frontend/index.html</code> directly in a browser and the gallery works without any server.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer / Credit -->
   <footer class="site-footer">
     <div class="footer-wrap container">
@@ -150,6 +297,6 @@
   </div>
 
   <script src="wallpapers-data.js?v=5"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

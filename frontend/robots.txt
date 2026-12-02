@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rg100152.github.io/Noctiwall/sitemap.xml
+Sitemap: https://rg100152.github.io/Noctiwall/sitemap-images.xml

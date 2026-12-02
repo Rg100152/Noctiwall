@@ -183,7 +183,7 @@ async function loadPage(reset = false) {
     const showTag = img.category && img.category !== "All";
     card.innerHTML = `
       <div class="card-media">
-        <img src="${img.thumb_url}" loading="lazy" alt="${img.title}" />
+        <img src="${img.thumb_url}" loading="lazy" width="${img.width || 400}" height="${img.height || 600}" alt="${img.title} — HD mobile wallpaper${showTag ? ` (${img.category})` : ""}" />
         ${showTag ? `<span class="card-tag">${img.category}</span>` : ""}
         <div class="card-overlay">
           <span class="card-id">#${img.id}</span>
@@ -426,6 +426,13 @@ async function handleHash() {
 }
 
 window.addEventListener("hashchange", handleHash);
+
+// ---------------- Search deep link (?q=...) ----------------
+const initialQuery = new URLSearchParams(location.search).get("q");
+if (initialQuery) {
+  searchQuery = initialQuery.trim();
+  if (searchInput) searchInput.value = searchQuery;
+}
 
 // Go!
 init();

@@ -579,6 +579,65 @@ body {
   box-shadow: 0 12px 30px -10px rgba(0, 245, 212, 0.35);
 }
 
+/* About + FAQ (SEO content) */
+.seo-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-top: 56px;
+  margin-bottom: 48px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(0, 245, 212, 0.05), rgba(123, 97, 255, 0.05));
+  backdrop-filter: blur(14px);
+  text-align: left;
+}
+.seo-section h2 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 1.35rem;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.seo-section p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.seo-section a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.seo-section a:hover {
+  text-decoration: underline;
+}
+.faq-item {
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.faq-item h3 {
+  font-size: 0.98rem;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.faq-item p {
+  margin-bottom: 0;
+  font-size: 0.88rem;
+}
+@media (min-width: 900px) {
+  .seo-section {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+@media (max-width: 640px) {
+  .seo-section {
+    margin-top: 36px;
+    padding: 22px;
+  }
+}
+
 /* Footer / credit */
 .site-footer {
   margin-top: 40px;
