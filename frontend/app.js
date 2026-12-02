@@ -303,6 +303,13 @@ function openModal(index) {
   updateModal(loaded[index]);
   modal.style.display = "flex";
   document.body.style.overflow = "hidden";
+  // Update document title/meta for better SEO & sharing of deep links
+  try {
+    const img = loaded[index];
+    document.title = `${img.title} — Free HD Mobile Wallpaper | Noctiwall`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', `Download ${img.title} — free HD mobile wallpaper (${img.category || 'All'}). Preview and download in one tap on Noctiwall.`);
+  } catch (_) {}
   try {
     history.pushState(null, "", `#wall=${loaded[index].id}`);
   } catch (_) {
@@ -326,6 +333,11 @@ function updateModal(img) {
 function closeModal() {
   modal.style.display = "none";
   document.body.style.overflow = "";
+  try {
+    document.title = "Noctiwall — 1,484+ Free HD Mobile Wallpapers | Download Phone Wallpapers";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Download 1,484+ free HD mobile wallpapers for Android & iPhone. A fast, open-source phone wallpaper gallery — search, preview and download in one tap. No sign-up, no ads, no tracking.");
+  } catch (_) {}
   try {
     history.pushState(null, "", location.pathname);
   } catch (_) {}
