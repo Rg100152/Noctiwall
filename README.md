@@ -9,6 +9,7 @@
 **1,484+ curated wallpapers · Free · Fast · 100% open source**
 
 [![Live Demo](https://img.shields.io/badge/%F0%9F%8C%90_Live_Demo-Visit_Noctiwall-00f5d4?style=for-the-badge)](https://rg100152.github.io/Noctiwall/)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Frg100152.github.io%2FNoctiwall%2F&style=for-the-badge&label=live%20status&color=00f5d4)](https://rg100152.github.io/Noctiwall/)
 [![Stars](https://img.shields.io/github/stars/Rg100152/Noctiwall?style=for-the-badge&color=7b61ff)](https://github.com/Rg100152/Noctiwall/stargazers)
 [![Forks](https://img.shields.io/github/forks/Rg100152/Noctiwall?style=for-the-badge&color=00f5d4)](https://github.com/Rg100152/Noctiwall/network/members)
 
@@ -18,6 +19,23 @@
 [![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-no_framework-f7df1e?style=for-the-badge&logo=javascript&logoColor=black)](frontend/app.js)
 
 <img src="docs/banner.svg" width="100%" alt="Noctiwall banner — HD mobile wallpapers, free and open source" />
+
+</div>
+
+---
+
+## 🌐 Live Website
+
+<div align="center">
+
+### 👉 [https://rg100152.github.io/Noctiwall/](https://rg100152.github.io/Noctiwall/)
+
+**Deployed automatically from `main` via GitHub Pages** — push karte hi site update ho jaati hai.
+
+[![Open Noctiwall](https://img.shields.io/badge/%F0%9F%9A%80_Open_Noctiwall-00f5d4?style=for-the-badge)](https://rg100152.github.io/Noctiwall/)
+[![Deploy status](https://img.shields.io/github/actions/workflow/status/Rg100152/Noctiwall/pages.yml?style=for-the-badge&label=deploy)](https://github.com/Rg100152/Noctiwall/actions/workflows/pages.yml)
+
+*Static mode (no server needed) — search, filters, HD preview, download, random, deep links sab live hain.*
 
 </div>
 
@@ -200,6 +218,20 @@ noctiwall/
 ---
 
 ## ☁️ Deployment
+
+### ✅ Current live deployment
+
+| Type | URL | Status |
+|------|-----|--------|
+| **Static site (GitHub Pages)** | **<https://rg100152.github.io/Noctiwall/>** | ✅ Live |
+| **Source code** | <https://github.com/Rg100152/Noctiwall> | ✅ Public |
+
+### Full Python API — one click on Render
+
+GitHub Pages par Python nahi chalta, isliye site **static mode** mein hai. Full
+Flask API + server-side pagination ke liye Render par one-click deploy karo:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Rg100152/Noctiwall)
 
 ### GitHub Pages — live demo (static, free)
 
